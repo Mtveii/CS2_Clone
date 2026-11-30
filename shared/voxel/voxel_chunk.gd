@@ -15,6 +15,8 @@ var version: int = 0
 # Материал и текущая прочность каждого вокселя (индекс как у sdf).
 var material: PackedByteArray = PackedByteArray()
 var hp: PackedInt32Array = PackedInt32Array()
+# Static palette index for VMAP v2. Not serialized in network chunks.
+var palette: PackedByteArray = PackedByteArray()
 
 # Optional bedrock mask (same indexing). True = immutable.
 var bedrock: PackedByteArray = PackedByteArray()
@@ -32,11 +34,13 @@ func allocate() -> void:
 	bedrock.resize(n)
 	material.resize(n)
 	hp.resize(n)
+	palette.resize(n)
 	for i in n:
 		sdf[i] = _VC.SDF_MAX
 		bedrock[i] = 0
 		material[i] = 0
 		hp[i] = 0
+		palette[i] = 0
 
 
 func index(lx: int, ly: int, lz: int) -> int:
@@ -80,6 +84,25 @@ func set_material(lx: int, ly: int, lz: int, id: int, initial_hp: int = -1) -> v
 	dirty = true
 
 
+func get_palette(lx: int, ly: int, lz: int) -> int:
+	if not in_bounds(lx, ly, lz) or palette.is_empty():
+		return 0
+	return palette[index(lx, ly, lz)]
+
+
+func set_palette(lx: int, ly: int, lz: int, idx: int) -> void:
+	if not in_bounds(lx, ly, lz):
+		return
+	if palette.is_empty():
+		palletally_resize()
+	palette[index(lx, ly, lz)] = idx
+
+
+func palletally_resize() -> void:
+	palette.resize(size * size * size)
+	palette.fill(0)
+
+
 func get_hp(lx: int, ly: int, lz: int) -> int:
 	if not in_bounds(lx, ly, lz):
 		return 0
@@ -99,6 +122,7 @@ func apply_damage(lx: int, ly: int, lz: int, damage: int) -> bool:
 		sdf[i] = _VC.SDF_MAX  # become air
 		material[i] = 0
 		hp[i] = 0
+		palette[i] = 0
 		return true
 	return false
 

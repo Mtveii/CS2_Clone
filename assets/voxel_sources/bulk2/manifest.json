@@ -1,0 +1,67 @@
+[
+  {
+    "name": "padadu_nature",
+    "url": "https://padadu.itch.io/voxel-pack-02-nature",
+    "license": "CC0",
+    "files": [
+      "assets/voxel_sources/bulk2/padadu_nature/bamboo_01_32.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_nature/bamboo_01_48.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_nature/boar_32.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_nature/boar_48.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_nature/butterfly_48.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_nature/cactus_32.vox.vox"
+    ]
+  },
+  {
+    "name": "padadu_medieval",
+    "url": "https://padadu.itch.io/voxel-pack-06-medieval-assets",
+    "license": "CC0",
+    "files": [
+      "assets/voxel_sources/bulk2/padadu_medieval/battering_rams.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_medieval/catapult_(1).vox.vox",
+      "assets/voxel_sources/bulk2/padadu_medieval/catapult.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_medieval/column_modular_pieces.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_medieval/lanterns_(1).vox.vox",
+      "assets/voxel_sources/bulk2/padadu_medieval/lanterns.vox.vox"
+    ]
+  },
+  {
+    "name": "padadu_fantasy",
+    "url": "https://padadu.itch.io/voxel-models-fantasybundle",
+    "license": "CC0",
+    "files": [
+      "assets/voxel_sources/bulk2/padadu_fantasy/bow_32_vox.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_fantasy/bow_48_vox.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_fantasy/broadsword_48_vox.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_fantasy/brontosaurus_32_vox.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_fantasy/brontosaurus_48_vox.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_fantasy/cannon_mesh_32_vox.vox.vox"
+    ]
+  },
+  {
+    "name": "padadu_spooktober",
+    "url": "https://padadu.itch.io/voxel-pack-08-spooktober",
+    "license": "CC0",
+    "files": [
+      "assets/voxel_sources/bulk2/padadu_spooktober/candlemultiple.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_spooktober/candles.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_spooktober/candy_a.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_spooktober/cross.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_spooktober/crypt.vox.vox",
+      "assets/voxel_sources/bulk2/padadu_spooktober/detail_bowl.vox.vox"
+    ]
+  },
+  {
+    "name": "kytric_terrain",
+    "url": "https://kytric.itch.io/voxel-path-and-terrain",
+    "license": "CC0",
+    "files": [
+      "assets/voxel_sources/bulk2/kytric_terrain/asphalt-edgy-connection.vox",
+      "assets/voxel_sources/bulk2/kytric_terrain/asphalt-edgy-edge-inner.vox",
+      "assets/voxel_sources/bulk2/kytric_terrain/asphalt-edgy-edge-outer.vox",
+      "assets/voxel_sources/bulk2/kytric_terrain/asphalt-plane.vox",
+      "assets/voxel_sources/bulk2/kytric_terrain/asphalt-rounded-connection.vox",
+      "assets/voxel_sources/bulk2/kytric_terrain/asphalt-rounded-edge-inner.vox"
+    ]
+  }
+]

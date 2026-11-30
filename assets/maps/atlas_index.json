@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "maps": [
+    {
+      "id": "pilot_atlas_buildings",
+      "file": "pilot_atlas_buildings.vmap",
+      "vmap_version": 2,
+      "palette_entries": 256
+    },
+    {
+      "id": "pilot_atlas_dungeon",
+      "file": "pilot_atlas_dungeon.vmap",
+      "vmap_version": 2,
+      "palette_entries": 256
+    },
+    {
+      "id": "pilot_atlas_medieval",
+      "file": "pilot_atlas_medieval.vmap",
+      "vmap_version": 2,
+      "palette_entries": 256
+    }
+  ]
+}

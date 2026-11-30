@@ -38,7 +38,7 @@ func _init() -> void:
 		for mi in c.map_meshes:
 			if mi.mesh == null or mi.mesh.get_surface_count() == 0:
 				continue
-			var a: AABB = mi.mesh.get_aabb()
+			var a: AABB = mi.global_transform * mi.mesh.get_aabb()
 			if not have:
 				aabb = a
 				have = true

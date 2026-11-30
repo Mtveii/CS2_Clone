@@ -32,7 +32,7 @@ static func build_geometry(def: Dictionary) -> Node3D:
 	var path := "res://assets/maps/" + String(def.get("file", ""))
 	var world := VoxelWorldStore.new()
 	world.bounds_min = Vector3i(-128, -8, -128)
-	world.bounds_max = Vector3i(128, 64, 128)
+	world.bounds_max = Vector3i(128, 512, 128)
 	var res := VoxelMapLoader.load_map(path, world)
 	if not bool(res.get("ok", false)) or int(res.get("loaded", 0)) == 0:
 		return root

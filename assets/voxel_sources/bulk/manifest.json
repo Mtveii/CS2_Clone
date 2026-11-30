@@ -1,0 +1,222 @@
+[
+  {
+    "name": "zaddyfi_dungeon",
+    "license": "CC0",
+    "source": "https://zaddyfi.itch.io/dungeon-kit",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_dungeon/alchemy_table.vox",
+        "bytes": 3796,
+        "source_member": "Voxel_Dungeon_Kit_174_Modular_Low_Poly_Assets_Free_Core/VOX/alchemy_table.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_dungeon/alembic.vox",
+        "bytes": 3092,
+        "source_member": "Voxel_Dungeon_Kit_174_Modular_Low_Poly_Assets_Free_Core/VOX/alembic.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_dungeon/altar.vox",
+        "bytes": 5184,
+        "source_member": "Voxel_Dungeon_Kit_174_Modular_Low_Poly_Assets_Free_Core/VOX/altar.vox"
+      }
+    ]
+  },
+  {
+    "name": "zaddyfi_city",
+    "license": "CC0",
+    "source": "https://zaddyfi.itch.io/city-vehicles",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_city/ambulance.vox",
+        "bytes": 89640,
+        "source_member": "Voxel_Modern_City_Vehicles_150_Modular_Buildings_Roads_Street_Props_Cars/VOX/ambulance.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_city/balcony_glass.vox",
+        "bytes": 2976,
+        "source_member": "Voxel_Modern_City_Vehicles_150_Modular_Buildings_Roads_Street_Props_Cars/VOX/balcony_glass.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_city/bench.vox",
+        "bytes": 1816,
+        "source_member": "Voxel_Modern_City_Vehicles_150_Modular_Buildings_Roads_Street_Props_Cars/VOX/bench.vox"
+      }
+    ]
+  },
+  {
+    "name": "zaddyfi_town",
+    "license": "CC0",
+    "source": "https://zaddyfi.itch.io/town-village",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_town/awning_striped.vox",
+        "bytes": 2640,
+        "source_member": "Voxel_Town_Village_Kit/VOX/awning_striped.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_town/balcony_wood.vox",
+        "bytes": 2940,
+        "source_member": "Voxel_Town_Village_Kit/VOX/balcony_wood.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_town/bar_counter.vox",
+        "bytes": 9280,
+        "source_member": "Voxel_Town_Village_Kit/VOX/bar_counter.vox"
+      }
+    ]
+  },
+  {
+    "name": "zaddyfi_nature",
+    "license": "CC0",
+    "source": "https://zaddyfi.itch.io/nature-kit",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_nature/agave.vox",
+        "bytes": 2588,
+        "source_member": "Voxel_Nature_Kit_150_Trees_Plants_Rocks_Terrain_Free_CC0_Core_Biomes_Seasons_Add_on/VOX/agave.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_nature/banana_plant.vox",
+        "bytes": 5468,
+        "source_member": "Voxel_Nature_Kit_150_Trees_Plants_Rocks_Terrain_Free_CC0_Core_Biomes_Seasons_Add_on/VOX/banana_plant.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_nature/beach_grass.vox",
+        "bytes": 5584,
+        "source_member": "Voxel_Nature_Kit_150_Trees_Plants_Rocks_Terrain_Free_CC0_Core_Biomes_Seasons_Add_on/VOX/beach_grass.vox"
+      }
+    ]
+  },
+  {
+    "name": "zaddyfi_space",
+    "license": "CC0",
+    "source": "https://zaddyfi.itch.io/space-kit",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_space/airlock_door.vox",
+        "bytes": 9384,
+        "source_member": "Voxel_Space_Kit_150_Ships_Station_Rooms_Planet_Base_Mechs_Crew/VOX/airlock_door.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_space/alien_crawler.vox",
+        "bytes": 7064,
+        "source_member": "Voxel_Space_Kit_150_Ships_Station_Rooms_Planet_Base_Mechs_Crew/VOX/alien_crawler.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_space/alien_grey.vox",
+        "bytes": 6000,
+        "source_member": "Voxel_Space_Kit_150_Ships_Station_Rooms_Planet_Base_Mechs_Crew/VOX/alien_grey.vox"
+      }
+    ]
+  },
+  {
+    "name": "zaddyfi_farm",
+    "license": "CC0",
+    "source": "https://zaddyfi.itch.io/cozy-farm",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_farm/animal_chick.vox",
+        "bytes": 1580,
+        "source_member": "Voxel_Cozy_Farm_175_Crops_Animals_Farm_Buildings_Growth_Stages/VOX/animal_chick.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_farm/animal_chicken.vox",
+        "bytes": 2784,
+        "source_member": "Voxel_Cozy_Farm_175_Crops_Animals_Farm_Buildings_Growth_Stages/VOX/animal_chicken.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_farm/animal_duck.vox",
+        "bytes": 3092,
+        "source_member": "Voxel_Cozy_Farm_175_Crops_Animals_Farm_Buildings_Growth_Stages/VOX/animal_duck.vox"
+      }
+    ]
+  },
+  {
+    "name": "zaddyfi_survival",
+    "license": "CC0",
+    "source": "https://zaddyfi.itch.io/survival-camp",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_survival/anvil.vox",
+        "bytes": 5744,
+        "source_member": "Voxel_Survival_Camp_145_Tools_Resources_Base_Building_Farming_Loot_Props/VOX/anvil.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_survival/axe.vox",
+        "bytes": 2328,
+        "source_member": "Voxel_Survival_Camp_145_Tools_Resources_Base_Building_Farming_Loot_Props/VOX/axe.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/zaddyfi_survival/axe_steel.vox",
+        "bytes": 2712,
+        "source_member": "Voxel_Survival_Camp_145_Tools_Resources_Base_Building_Farming_Loot_Props/VOX/axe_steel.vox"
+      }
+    ]
+  },
+  {
+    "name": "padadu_dungeon",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-model-pack-08-modular-dungeon-set",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/padadu_dungeon/banner_triple.vox",
+        "bytes": 26005,
+        "source_member": "pack08 - dungeon set/banner_triple.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/padadu_dungeon/barrel_large.vox",
+        "bytes": 37777,
+        "source_member": "pack08 - dungeon set/barrel_large.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/padadu_dungeon/barrel_small.vox",
+        "bytes": 36325,
+        "source_member": "pack08 - dungeon set/barrel_small.vox"
+      }
+    ]
+  },
+  {
+    "name": "austin_dungeon",
+    "license": "CC0",
+    "source": "https://austin-io.itch.io/voxel-dungeon-set",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/austin_dungeon/pillar.vox",
+        "bytes": 1960,
+        "source_member": "VoxelDungeonSet/Vox/pillar.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/austin_dungeon/tile_raised.vox",
+        "bytes": 3816,
+        "source_member": "VoxelDungeonSet/Vox/tile_raised.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/austin_dungeon/tile_flat.vox",
+        "bytes": 4168,
+        "source_member": "VoxelDungeonSet/Vox/tile_flat.vox"
+      }
+    ]
+  },
+  {
+    "name": "ters_castle",
+    "license": "free/commercial, no resale",
+    "source": "https://tersco.itch.io/voxel-castle-starter-kit-free",
+    "files": [
+      {
+        "file": "assets/voxel_sources/bulk/ters_castle/castle_tower_round.vox",
+        "bytes": 67740,
+        "source_member": "Voxel_Castle_Starter_Kit_Free/VOX/castle_tower_round.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/ters_castle/gargoyle.vox",
+        "bytes": 6860,
+        "source_member": "Voxel_Castle_Starter_Kit_Free/VOX/gargoyle.vox"
+      },
+      {
+        "file": "assets/voxel_sources/bulk/ters_castle/house_cottage.vox",
+        "bytes": 25588,
+        "source_member": "Voxel_Castle_Starter_Kit_Free/VOX/house_cottage.vox"
+      }
+    ]
+  }
+]

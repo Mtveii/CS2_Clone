@@ -6,8 +6,10 @@
 каждый воксель блоком scale^3, переставляем оси MV Z-up -> наш Y-up.
 
 Формат VMAP:
-  magic 'VMAP', version u32, voxel_size_mm u32, count u32,
-  записи: int16 x, int16 y, int16 z, uint8 material
+  v1: magic 'VMAP', version u32, voxel_size_mm u32, count u32,
+      записи: int16 x, int16 y, int16 z, uint8 material
+  v2 (--atlas): version=2, count u32, palette_count u16, RGBA[palette_count],
+      записи: int16 x, int16 y, int16 z, uint8 palette_index
 """
 import argparse
 import struct
@@ -66,6 +68,31 @@ def parse(path):
     return models, palette
 
 
+def normalized_palette(palette):
+    out = bytearray(256 * 4)
+    if palette:
+        n = min(len(palette), len(out))
+        out[:n] = palette[:n]
+    else:
+        out[0:4] = b"\x00\x00\x00\x00"
+        out[4:8] = b"\x99\x99\x99\xff"
+    return bytes(out)
+
+
+def write_vmap(path, records, version, palette=None):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'wb') as f:
+        f.write(b'VMAP')
+        f.write(struct.pack('<III', version, VOXEL_SIZE_MM, len(records)))
+        if version == 2:
+            pal = normalized_palette(palette)
+            f.write(struct.pack('<H', 256))
+            f.write(pal)
+        for x, y, z, mat in records:
+            f.write(struct.pack('<hhhB', x, y, z, mat))
+    print(f'wrote {path}: {len(records)} voxels, v{version}, {os.path.getsize(path)/1024/1024:.2f} MB')
+
+
 def material_for(ci, palette):
     if palette is None or (ci - 1) * 4 + 3 >= len(palette):
         return MAT_CONCRETE
@@ -84,6 +111,8 @@ def main():
                         help='voxel expansion factor (1 for props, 3 for Oasis)')
     parser.add_argument('--model', type=int, default=0,
                         help='model index inside a multi-model .vox')
+    parser.add_argument('--atlas', action='store_true',
+                        help='write VMAP v2 with palette indices')
     args = parser.parse_args()
     scale = max(1, args.scale)
     out = args.out
@@ -96,26 +125,24 @@ def main():
     print(f'model {args.model} size={m["size"]} voxels={len(m["vox"])} palette={"yes" if palette else "no"} scale={scale}')
 
     sx, sy, sz = m['size']
+    min_x = min(v[0] for v in m['vox'])
+    min_y = min(v[1] for v in m['vox'])
+    max_z = max(v[2] for v in m['vox'])
     ox = -sx * scale // 2
     oz = -sy * scale // 2
     records = []
     for x, y, z, ci in m['vox']:
-        mat = MAT_WOOD if z >= sz - 2 else material_for(ci, palette)
+        mat = MAT_WOOD if z >= max_z - 1 else material_for(ci, palette)
+        index = max(1, min(255, int(ci)))
         for dz in range(scale):
             for dy in range(scale):
                 for dx in range(scale):
-                    wx = ox + x * scale + dx
-                    wy = (sz - 1 - z) * scale + dz
-                    wz = oz + y * scale + dy
-                    records.append((wx, wy, wz, mat))
+                    wx = ox + (x - min_x) * scale + dx
+                    wy = (max_z - z) * scale + dz
+                    wz = oz + (y - min_y) * scale + dy
+                    records.append((wx, wy, wz, index if args.atlas else mat))
 
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, 'wb') as f:
-        f.write(b'VMAP')
-        f.write(struct.pack('<III', 1, VOXEL_SIZE_MM, len(records)))
-        for x, y, z, mat in records:
-            f.write(struct.pack('<hhhB', x, y, z, mat))
-    print(f'wrote {out}: {len(records)} voxels, {os.path.getsize(out)/1024/1024:.2f} MB')
+    write_vmap(out, records, 2 if args.atlas else 1, palette)
 
 
 if __name__ == '__main__':
