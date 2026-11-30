@@ -40,6 +40,8 @@ func _init() -> void:
 	_check(lobby.contains('"user://selected_map.cfg"'), "выбор карты в конфиге")
 	_check(lobby.contains("source_only"), "CC BY-ND карты помечены в конфиге")
 
+	var atlas_index := _text("res://assets/maps/atlas_index.json")
+	_check(atlas_index.contains('"vmap_version": 2'), "atlas_index marks VMAP v2")
 	var catalog := _text("res://assets/maps/catalog.json")
 	_check(catalog.contains('"id": "training_arena"'), "каталог карт подключён")
 	_check(catalog.contains('"collisions"'), "коллизии описаны в каталоге")

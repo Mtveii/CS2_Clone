@@ -1,0 +1,317 @@
+[
+  {
+    "id": "zaddyfi_dungeon_v1",
+    "name": "Dungeon Lab 1",
+    "file": "zaddyfi_dungeon_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_dungeon_v2",
+    "name": "Dungeon Lab 2",
+    "file": "zaddyfi_dungeon_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_dungeon_v3",
+    "name": "Dungeon Lab 3",
+    "file": "zaddyfi_dungeon_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_city_v1",
+    "name": "City Block 1",
+    "file": "zaddyfi_city_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_city_v2",
+    "name": "City Block 2",
+    "file": "zaddyfi_city_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_city_v3",
+    "name": "City Block 3",
+    "file": "zaddyfi_city_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_town_v1",
+    "name": "Town Corner 1",
+    "file": "zaddyfi_town_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_town_v2",
+    "name": "Town Corner 2",
+    "file": "zaddyfi_town_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_town_v3",
+    "name": "Town Corner 3",
+    "file": "zaddyfi_town_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_nature_v1",
+    "name": "Nature Oasis 1",
+    "file": "zaddyfi_nature_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_nature_v2",
+    "name": "Nature Oasis 2",
+    "file": "zaddyfi_nature_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_nature_v3",
+    "name": "Nature Oasis 3",
+    "file": "zaddyfi_nature_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_space_v1",
+    "name": "Space Outpost 1",
+    "file": "zaddyfi_space_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_space_v2",
+    "name": "Space Outpost 2",
+    "file": "zaddyfi_space_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_space_v3",
+    "name": "Space Outpost 3",
+    "file": "zaddyfi_space_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_farm_v1",
+    "name": "Cozy Farm 1",
+    "file": "zaddyfi_farm_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_farm_v2",
+    "name": "Cozy Farm 2",
+    "file": "zaddyfi_farm_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_farm_v3",
+    "name": "Cozy Farm 3",
+    "file": "zaddyfi_farm_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_survival_v1",
+    "name": "Survival Camp 1",
+    "file": "zaddyfi_survival_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_survival_v2",
+    "name": "Survival Camp 2",
+    "file": "zaddyfi_survival_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "zaddyfi_survival_v3",
+    "name": "Survival Camp 3",
+    "file": "zaddyfi_survival_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "padadu_dungeon_v1",
+    "name": "Dungeon Store 1",
+    "file": "padadu_dungeon_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "padadu_dungeon_v2",
+    "name": "Dungeon Store 2",
+    "file": "padadu_dungeon_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "padadu_dungeon_v3",
+    "name": "Dungeon Store 3",
+    "file": "padadu_dungeon_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "austin_dungeon_v1",
+    "name": "Dungeon Hall 1",
+    "file": "austin_dungeon_v1.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "austin_dungeon_v2",
+    "name": "Dungeon Hall 2",
+    "file": "austin_dungeon_v2.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "austin_dungeon_v3",
+    "name": "Dungeon Hall 3",
+    "file": "austin_dungeon_v3.vmap",
+    "license": "CC0",
+    "source": ""
+  },
+  {
+    "id": "ters_castle_v1",
+    "name": "Castle Yard 1",
+    "file": "ters_castle_v1.vmap",
+    "license": "free/commercial, no resale",
+    "source": ""
+  },
+  {
+    "id": "ters_castle_v2",
+    "name": "Castle Yard 2",
+    "file": "ters_castle_v2.vmap",
+    "license": "free/commercial, no resale",
+    "source": ""
+  },
+  {
+    "id": "ters_castle_v3",
+    "name": "Castle Yard 3",
+    "file": "ters_castle_v3.vmap",
+    "license": "free/commercial, no resale",
+    "source": ""
+  },
+  {
+    "id": "padadu_nature_v1",
+    "name": "Wild Nature 1",
+    "file": "padadu_nature_v1.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-02-nature"
+  },
+  {
+    "id": "padadu_nature_v2",
+    "name": "Wild Nature 2",
+    "file": "padadu_nature_v2.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-02-nature"
+  },
+  {
+    "id": "padadu_nature_v3",
+    "name": "Wild Nature 3",
+    "file": "padadu_nature_v3.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-02-nature"
+  },
+  {
+    "id": "padadu_medieval_v1",
+    "name": "Medieval Fort 1",
+    "file": "padadu_medieval_v1.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-06-medieval-assets"
+  },
+  {
+    "id": "padadu_medieval_v2",
+    "name": "Medieval Fort 2",
+    "file": "padadu_medieval_v2.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-06-medieval-assets"
+  },
+  {
+    "id": "padadu_medieval_v3",
+    "name": "Medieval Fort 3",
+    "file": "padadu_medieval_v3.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-06-medieval-assets"
+  },
+  {
+    "id": "padadu_fantasy_v1",
+    "name": "Fantasy Realm 1",
+    "file": "padadu_fantasy_v1.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-models-fantasybundle"
+  },
+  {
+    "id": "padadu_fantasy_v2",
+    "name": "Fantasy Realm 2",
+    "file": "padadu_fantasy_v2.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-models-fantasybundle"
+  },
+  {
+    "id": "padadu_fantasy_v3",
+    "name": "Fantasy Realm 3",
+    "file": "padadu_fantasy_v3.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-models-fantasybundle"
+  },
+  {
+    "id": "padadu_spooktober_v1",
+    "name": "Spook crypt 1",
+    "file": "padadu_spooktober_v1.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-08-spooktober"
+  },
+  {
+    "id": "padadu_spooktober_v2",
+    "name": "Spook crypt 2",
+    "file": "padadu_spooktober_v2.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-08-spooktober"
+  },
+  {
+    "id": "padadu_spooktober_v3",
+    "name": "Spook crypt 3",
+    "file": "padadu_spooktober_v3.vmap",
+    "license": "CC0",
+    "source": "https://padadu.itch.io/voxel-pack-08-spooktober"
+  },
+  {
+    "id": "kytric_terrain_v1",
+    "name": "Terrain Crossing 1",
+    "file": "kytric_terrain_v1.vmap",
+    "license": "CC0",
+    "source": "https://kytric.itch.io/voxel-path-and-terrain"
+  },
+  {
+    "id": "kytric_terrain_v2",
+    "name": "Terrain Crossing 2",
+    "file": "kytric_terrain_v2.vmap",
+    "license": "CC0",
+    "source": "https://kytric.itch.io/voxel-path-and-terrain"
+  },
+  {
+    "id": "kytric_terrain_v3",
+    "name": "Terrain Crossing 3",
+    "file": "kytric_terrain_v3.vmap",
+    "license": "CC0",
+    "source": "https://kytric.itch.io/voxel-path-and-terrain"
+  }
+]

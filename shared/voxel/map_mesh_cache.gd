@@ -9,8 +9,10 @@ const VoxelMeshGen = preload("res://shared/voxel/voxel_mesher.gd")
 static var cache: Dictionary = {}
 
 
-static func get_or_build(world, cc: Vector3i, key: String, mode: int = VoxelMeshGen.SURFACE_NETS) -> ArrayMesh:
-	var full_key: String = key + "|%d_%d_%d" % [cc.x, cc.y, cc.z]
+static func get_or_build(world, cc: Vector3i, key: String, mode: int = VoxelMeshGen.SURFACE_NETS,
+		palette_key: String = "") -> ArrayMesh:
+	var suffix: String = "|v2|" + palette_key if not palette_key.is_empty() else "|v1"
+	var full_key: String = key + suffix + "|%d_%d_%d" % [cc.x, cc.y, cc.z]
 	if cache.has(full_key):
 		return cache[full_key]
 	var mesh: ArrayMesh = VoxelMeshGen.build(world, cc, mode)

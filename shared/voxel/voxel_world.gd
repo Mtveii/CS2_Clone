@@ -17,6 +17,10 @@ var bounds_max: Vector3i = Vector3i(256, 64, 256)
 # Edit op counter (global, server-assigned). Clients use their own sequence_id.
 var op_counter: int = 0
 
+# VMAP v2 palette: 256 RGBA entries. v1 maps keep has_palette=false.
+var has_palette: bool = false
+var palette: PackedByteArray = PackedByteArray()
+
 
 func _init() -> void:
 	pass
@@ -182,6 +186,32 @@ func set_voxel_material(v: Vector3i, mat_id: int, initial_hp: int = -1) -> bool:
 	if mat_id != 0:
 		chunk.set_sdf(lx, ly, lz, _VC.SDF_MIN)
 	return true
+
+
+func set_palette_data(data: PackedByteArray) -> void:
+	palette = data
+	has_palette = data.size() >= 4
+
+
+func set_voxel_palette(v: Vector3i, idx: int) -> bool:
+	if not in_bounds_voxel(v) or is_bedrock_voxel(v):
+		return false
+	var ck := chunk_key(v)
+	var chunk := get_chunk(ck, true)
+	chunk.set_palette(posmod(v.x, chunk_size), posmod(v.y, chunk_size),
+			posmod(v.z, chunk_size), idx)
+	return true
+
+
+func get_voxel_palette(v: Vector3i) -> int:
+	if not has_palette or not in_bounds_voxel(v):
+		return 0
+	var ck := chunk_key(v)
+	var chunk := get_chunk(ck, false)
+	if chunk == null:
+		return 0
+	return chunk.get_palette(posmod(v.x, chunk_size), posmod(v.y, chunk_size),
+			posmod(v.z, chunk_size))
 
 
 func get_voxel_material(v: Vector3i) -> int:

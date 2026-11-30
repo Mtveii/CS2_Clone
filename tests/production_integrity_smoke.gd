@@ -2,6 +2,8 @@ extends SceneTree
 ## Целостность контента: каталог карт, конфиги, аудио, лицензии и fallback.
 
 const MapModuleLoader = preload("res://shared/map/map_module_loader.gd")
+const VoxelMapLoader = preload("res://shared/voxel/voxel_map_loader.gd")
+const VoxelWorldStore = preload("res://shared/voxel/voxel_world.gd")
 
 var failures: int = 0
 
@@ -26,7 +28,7 @@ func _text(path: String) -> String:
 func _init() -> void:
 	root.size = Vector2(1280, 720)
 	var catalog := MapModuleLoader.load_catalog()
-	_check(catalog.maps.size() == 3, "каталог: 3 изолированные карты")
+	_check(catalog.maps.size() >= 13, "каталог: 13+ изолированных карт (%d)" % catalog.maps.size())
 	var ids: Dictionary = {}
 	for def in catalog.maps:
 		var id: String = String(def.get("id", ""))
@@ -46,6 +48,24 @@ func _init() -> void:
 					var size = box.get("size", [])
 					_check(size.size() == 3 and float(size[0]) > 0 and float(size[1]) > 0
 							and float(size[2]) > 0, "размер коллайдера > 0: " + id)
+
+	# каждая карта реально читается VMAP-загрузчиком
+	var files: Array = []
+	var variants_file := FileAccess.open("res://assets/maps/variants.json", FileAccess.READ)
+	if variants_file != null:
+		var parsed = JSON.parse_string(variants_file.get_as_text())
+		if parsed is Array:
+			for v in parsed:
+				files.append(String(v.get("file", "")))
+		variants_file.close()
+	for file in ["oasis.vmap", "training_arena.vmap", "buildings_12.vmap",
+			"medieval_prop_0.vmap"] + files:
+		var test_world := VoxelWorldStore.new()
+		test_world.bounds_min = Vector3i(-128, -8, -128)
+		test_world.bounds_max = Vector3i(128, 512, 128)
+		var res = VoxelMapLoader.load_map("res://assets/maps/" + file, test_world)
+		_check(bool(res.get("ok", false)) and int(res.get("loaded", 0)) > 0,
+			"VMAP читается: " + file)
 
 	# играбельные карты в лобби
 	var lobby_script := _text("res://client/lobby_ui.gd")

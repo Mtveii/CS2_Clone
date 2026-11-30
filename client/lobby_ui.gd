@@ -134,12 +134,68 @@ const EQUIPMENT_CATEGORIES: Array = [
 # Декоративные названия вроде Dust II/Mirage убраны, чтобы не обещать
 # контент, которого в сборке нет.
 const MAP_GROUPS: Array = [
-	{"name": "Oasis", "file": "oasis.vmap", "group": "Hard Cover • CC0", "wait": "00:30", "color": Color(0.58, 0.48, 0.30)},
-	{"name": "Training Arena", "file": "training_arena.vmap", "group": "Процедурный тест • изолированный", "wait": "00:30", "color": Color(0.30, 0.52, 0.42)},
-	{"name": "Voxel Buildings", "file": "buildings_12.vmap", "group": "Mehrasaur • free", "wait": "00:30", "color": Color(0.42, 0.46, 0.56)},
-	{"name": "Medieval Voxels", "file": "medieval_prop_0.vmap", "group": "FuzzyManStudios • CC0-style", "wait": "00:45", "color": Color(0.52, 0.40, 0.30)},
-	{"name": "Desert Town", "source_file": "res://assets/voxel_sources/desert_town_tall_building.vox", "source_only": true, "group": "Max Parata • CC BY-ND", "wait": "—", "color": Color(0.32, 0.32, 0.34)},
-	{"name": "Tiny Voxel Dungeon", "source_file": "res://assets/voxel_sources/tiny_dungeon_dragon_room.vox", "source_only": true, "group": "Max Parata • CC BY-ND", "wait": "—", "color": Color(0.28, 0.30, 0.32)},
+	{"id": "oasis", "name": "Oasis", "file": "oasis.vmap", "group": "Hard Cover • CC0", "wait": "00:30", "color": Color(0.58, 0.48, 0.30)},
+	{"id": "training_arena", "name": "Training Arena", "file": "training_arena.vmap", "group": "Процедурный тест • изолированный", "wait": "00:30", "color": Color(0.30, 0.52, 0.42)},
+	{"id": "buildings_12", "name": "Voxel Buildings", "file": "buildings_12.vmap", "group": "Mehrasaur • free", "wait": "00:30", "color": Color(0.42, 0.46, 0.56)},
+	{"id": "medieval_prop_0", "name": "Medieval Voxels", "file": "medieval_prop_0.vmap", "group": "FuzzyManStudios • CC0-style", "wait": "00:45", "color": Color(0.52, 0.40, 0.30)},
+	{"id": "desert_town", "name": "Desert Town", "source_file": "res://assets/voxel_sources/desert_town_tall_building.vox", "source_only": true, "group": "Max Parata • CC BY-ND", "wait": "—", "color": Color(0.32, 0.32, 0.34)},
+	{"id": "tiny_dungeon", "name": "Tiny Voxel Dungeon", "source_file": "res://assets/voxel_sources/tiny_dungeon_dragon_room.vox", "source_only": true, "group": "Max Parata • CC BY-ND", "wait": "—", "color": Color(0.28, 0.30, 0.32)},
+	{"id": "zaddyfi_dungeon", "name": "Dungeon Lab", "file": "zaddyfi_dungeon.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.30, 0.42, 0.56)},
+	{"id": "zaddyfi_city", "name": "City Block", "file": "zaddyfi_city.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.38, 0.48, 0.42)},
+	{"id": "zaddyfi_town", "name": "Town Corner", "file": "zaddyfi_town.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.46, 0.54, 0.49)},
+	{"id": "zaddyfi_nature", "name": "Nature Oasis", "file": "zaddyfi_nature.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.54, 0.36, 0.56)},
+	{"id": "zaddyfi_space", "name": "Space Outpost", "file": "zaddyfi_space.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.62, 0.42, 0.42)},
+	{"id": "zaddyfi_farm", "name": "Cozy Farm", "file": "zaddyfi_farm.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.30, 0.48, 0.49)},
+	{"id": "zaddyfi_survival", "name": "Survival Camp", "file": "zaddyfi_survival.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.38, 0.54, 0.56)},
+	{"id": "padadu_dungeon", "name": "Dungeon Store", "file": "padadu_dungeon.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.46, 0.36, 0.42)},
+	{"id": "austin_dungeon", "name": "Dungeon Hall", "file": "austin_dungeon.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.54, 0.42, 0.49)},
+	{"id": "ters_castle", "name": "Castle Yard", "file": "ters_castle.vmap", "group": "free/commercial, no ", "wait": "00:30", "color": Color(0.62, 0.48, 0.56)},
+	{"id": "zaddyfi_dungeon_v1", "name": "Dungeon Lab 1", "file": "zaddyfi_dungeon_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.28, 0.40, 0.52)},
+	{"id": "zaddyfi_dungeon_v2", "name": "Dungeon Lab 2", "file": "zaddyfi_dungeon_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.34, 0.46, 0.58)},
+	{"id": "zaddyfi_dungeon_v3", "name": "Dungeon Lab 3", "file": "zaddyfi_dungeon_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.40, 0.52, 0.40)},
+	{"id": "zaddyfi_city_v1", "name": "City Block 1", "file": "zaddyfi_city_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.46, 0.58, 0.46)},
+	{"id": "zaddyfi_city_v2", "name": "City Block 2", "file": "zaddyfi_city_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.52, 0.34, 0.52)},
+	{"id": "zaddyfi_city_v3", "name": "City Block 3", "file": "zaddyfi_city_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.58, 0.40, 0.58)},
+	{"id": "zaddyfi_town_v1", "name": "Town Corner 1", "file": "zaddyfi_town_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.64, 0.46, 0.40)},
+	{"id": "zaddyfi_town_v2", "name": "Town Corner 2", "file": "zaddyfi_town_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.28, 0.52, 0.46)},
+	{"id": "zaddyfi_town_v3", "name": "Town Corner 3", "file": "zaddyfi_town_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.34, 0.58, 0.52)},
+	{"id": "zaddyfi_nature_v1", "name": "Nature Oasis 1", "file": "zaddyfi_nature_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.40, 0.34, 0.58)},
+	{"id": "zaddyfi_nature_v2", "name": "Nature Oasis 2", "file": "zaddyfi_nature_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.46, 0.40, 0.40)},
+	{"id": "zaddyfi_nature_v3", "name": "Nature Oasis 3", "file": "zaddyfi_nature_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.52, 0.46, 0.46)},
+	{"id": "zaddyfi_space_v1", "name": "Space Outpost 1", "file": "zaddyfi_space_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.58, 0.52, 0.52)},
+	{"id": "zaddyfi_space_v2", "name": "Space Outpost 2", "file": "zaddyfi_space_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.64, 0.58, 0.58)},
+	{"id": "zaddyfi_space_v3", "name": "Space Outpost 3", "file": "zaddyfi_space_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.28, 0.34, 0.40)},
+	{"id": "zaddyfi_farm_v1", "name": "Cozy Farm 1", "file": "zaddyfi_farm_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.34, 0.40, 0.46)},
+	{"id": "zaddyfi_farm_v2", "name": "Cozy Farm 2", "file": "zaddyfi_farm_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.40, 0.46, 0.52)},
+	{"id": "zaddyfi_farm_v3", "name": "Cozy Farm 3", "file": "zaddyfi_farm_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.46, 0.52, 0.58)},
+	{"id": "zaddyfi_survival_v1", "name": "Survival Camp 1", "file": "zaddyfi_survival_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.52, 0.58, 0.40)},
+	{"id": "zaddyfi_survival_v2", "name": "Survival Camp 2", "file": "zaddyfi_survival_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.58, 0.34, 0.46)},
+	{"id": "zaddyfi_survival_v3", "name": "Survival Camp 3", "file": "zaddyfi_survival_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.64, 0.40, 0.52)},
+	{"id": "padadu_dungeon_v1", "name": "Dungeon Store 1", "file": "padadu_dungeon_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.28, 0.46, 0.58)},
+	{"id": "padadu_dungeon_v2", "name": "Dungeon Store 2", "file": "padadu_dungeon_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.34, 0.52, 0.40)},
+	{"id": "padadu_dungeon_v3", "name": "Dungeon Store 3", "file": "padadu_dungeon_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.40, 0.58, 0.46)},
+	{"id": "austin_dungeon_v1", "name": "Dungeon Hall 1", "file": "austin_dungeon_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.46, 0.34, 0.52)},
+	{"id": "austin_dungeon_v2", "name": "Dungeon Hall 2", "file": "austin_dungeon_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.52, 0.40, 0.58)},
+	{"id": "austin_dungeon_v3", "name": "Dungeon Hall 3", "file": "austin_dungeon_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.58, 0.46, 0.40)},
+	{"id": "ters_castle_v1", "name": "Castle Yard 1", "file": "ters_castle_v1.vmap", "group": "free/commercial, n", "wait": "00:30", "color": Color(0.64, 0.52, 0.46)},
+	{"id": "ters_castle_v2", "name": "Castle Yard 2", "file": "ters_castle_v2.vmap", "group": "free/commercial, n", "wait": "00:30", "color": Color(0.28, 0.58, 0.52)},
+	{"id": "ters_castle_v3", "name": "Castle Yard 3", "file": "ters_castle_v3.vmap", "group": "free/commercial, n", "wait": "00:30", "color": Color(0.34, 0.34, 0.58)},
+	{"id": "padadu_nature_v1", "name": "Wild Nature 1", "file": "padadu_nature_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.40, 0.40, 0.40)},
+	{"id": "padadu_nature_v2", "name": "Wild Nature 2", "file": "padadu_nature_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.46, 0.46, 0.46)},
+	{"id": "padadu_nature_v3", "name": "Wild Nature 3", "file": "padadu_nature_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.52, 0.52, 0.52)},
+	{"id": "padadu_medieval_v1", "name": "Medieval Fort 1", "file": "padadu_medieval_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.58, 0.58, 0.58)},
+	{"id": "padadu_medieval_v2", "name": "Medieval Fort 2", "file": "padadu_medieval_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.64, 0.34, 0.40)},
+	{"id": "padadu_medieval_v3", "name": "Medieval Fort 3", "file": "padadu_medieval_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.28, 0.40, 0.46)},
+	{"id": "padadu_fantasy_v1", "name": "Fantasy Realm 1", "file": "padadu_fantasy_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.34, 0.46, 0.52)},
+	{"id": "padadu_fantasy_v2", "name": "Fantasy Realm 2", "file": "padadu_fantasy_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.40, 0.52, 0.58)},
+	{"id": "padadu_fantasy_v3", "name": "Fantasy Realm 3", "file": "padadu_fantasy_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.46, 0.58, 0.40)},
+	{"id": "padadu_spooktober_v1", "name": "Spook crypt 1", "file": "padadu_spooktober_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.52, 0.34, 0.46)},
+	{"id": "padadu_spooktober_v2", "name": "Spook crypt 2", "file": "padadu_spooktober_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.58, 0.40, 0.52)},
+	{"id": "padadu_spooktober_v3", "name": "Spook crypt 3", "file": "padadu_spooktober_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.64, 0.46, 0.58)},
+	{"id": "kytric_terrain_v1", "name": "Terrain Crossing 1", "file": "kytric_terrain_v1.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.28, 0.52, 0.40)},
+	{"id": "kytric_terrain_v2", "name": "Terrain Crossing 2", "file": "kytric_terrain_v2.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.34, 0.58, 0.46)},
+	{"id": "kytric_terrain_v3", "name": "Terrain Crossing 3", "file": "kytric_terrain_v3.vmap", "group": "CC0", "wait": "00:30", "color": Color(0.40, 0.34, 0.52)},
+
 ]
 
 
@@ -708,13 +764,18 @@ func _set_status(msg: String) -> void:
 	status_label.text = msg
 
 
-func _select_map(map_name: String) -> void:
-	selected_map_id = map_name
+func _select_map(map_id: String) -> void:
+	selected_map_id = map_id
 	var cfg := ConfigFile.new()
-	cfg.set_value("map", "id", map_name)
+	cfg.set_value("map", "id", map_id)
 	cfg.save("user://selected_map.cfg")
+	var display: String = map_id
+	for m in MAP_GROUPS:
+		if String(m.get("id", "")) == map_id:
+			display = String(m.get("name", map_id))
+			break
 	_build_map_grid()
-	_set_status("Карта выбрана: " + map_name)
+	_set_status("Карта выбрана: " + display)
 
 
 func _launch_game(msg: String) -> void:
@@ -1391,15 +1452,21 @@ func _build_play_modes_screen() -> void:
 	tog.button_pressed = true
 	lv.add_child(tog)
 	# сетка карт
+	var map_scroll := ScrollContainer.new()
+	map_scroll.name = "MapScroll"
+	map_scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	map_scroll.offset_left = 250
+	map_scroll.offset_right = -20
+	map_scroll.offset_top = 96
+	map_scroll.offset_bottom = -84
+	play_modes_panel.add_child(map_scroll)
 	play_map_grid = GridContainer.new()
+	play_map_grid.name = "MapGrid"
 	play_map_grid.columns = 4
-	play_map_grid.set_anchors_preset(Control.PRESET_FULL_RECT)
-	play_map_grid.offset_left = 250
-	play_map_grid.offset_right = -20
-	play_map_grid.offset_top = 96
-	play_map_grid.offset_bottom = -84
+	play_map_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	play_map_grid.add_theme_constant_override("h_separation", 8)
 	play_map_grid.add_theme_constant_override("v_separation", 8)
+	map_scroll.add_child(play_map_grid)
 	play_modes_panel.add_child(play_map_grid)
 	# нижняя панель
 	var bottom := PanelContainer.new()
@@ -1488,8 +1555,8 @@ func _build_map_grid() -> void:
 			click.set_anchors_preset(Control.PRESET_FULL_RECT)
 			click.flat = true
 			click.modulate = Color(1, 1, 1, 0.001)
-			var map_name: String = String(m.get("name", "Oasis"))
-			click.pressed.connect(func(): _select_map(map_name))
+			var map_id: String = String(m.get("id", "oasis"))
+			click.pressed.connect(func(): _select_map(map_id))
 			card.add_child(click)
 		play_map_grid.add_child(card)
 

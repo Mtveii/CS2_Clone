@@ -91,7 +91,7 @@ func _init() -> void:
 
 	# карты/аудио/настройки
 	var catalog := MapModuleLoader.load_catalog()
-	_check(catalog.maps.size() == 3, "каталог изолированных карт")
+	_check(catalog.maps.size() >= 13, "каталог изолированных карт (%d)" % catalog.maps.size())
 	_check(FileAccess.file_exists("res://assets/maps/oasis.vmap"), "Oasis на месте")
 	var am := AudioManager.new()
 	root.add_child(am)

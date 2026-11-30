@@ -90,8 +90,9 @@ func _init() -> void:
 	_check(ui.play_modes_panel.visible, "экран Подбор")
 	_check(ui.play_mode_tabs.size() == 9, "9 режимов")
 	_check(ui.map_grid_ready(), "карточки карт построены")
-	_check(ui.play_map_grid.get_child_count() == 6,
-		"в сетке 6 карточек загруженных карт (%d)" % ui.play_map_grid.get_child_count())
+	_check(ui.play_map_grid.get_child_count() == ui.MAP_GROUPS.size()
+			and ui.MAP_GROUPS.size() >= 50,
+		"в сетке %d карт" % ui.play_map_grid.get_child_count())
 	var disabled_cards: int = 0
 	for card in ui.play_map_grid.get_children():
 		var check: CheckButton = (card.get_child(0) as VBoxContainer).get_child(0) as CheckButton
@@ -112,7 +113,7 @@ func _init() -> void:
 	_check(real_maps == playable and playable > 0,
 			"все играбельные карты имеют .vmap (%d/%d)" % [real_maps, playable])
 	_check(source_maps == 2, "CC BY-ND источники показаны как исходники (%d)" % source_maps)
-	_check(ui.MAP_GROUPS.size() == 6, "в меню 6 загруженных карт (%d)" % ui.MAP_GROUPS.size())
+	_check(ui.MAP_GROUPS.size() >= 50, "в меню 50+ карт (%d)" % ui.MAP_GROUPS.size())
 
 	# настройки: 5 вкладок, без выбора фона в Изображении
 	ui._open_settings()

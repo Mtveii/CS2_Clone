@@ -18,6 +18,8 @@ const PlayerState = preload("res://shared/gameplay/player_state.gd")
 const WeaponViewModelScript = preload("res://client/weapon_viewmodel.gd")
 const GrenadeSystem = preload("res://shared/gameplay/grenades.gd")
 const MapMeshCache = preload("res://shared/voxel/map_mesh_cache.gd")
+const PaletteAtlas = preload("res://shared/voxel/palette_atlas.gd")
+const AtlasShader = preload("res://shared/voxel/atlas_triplanar.gdshader")
 
 const VIEWMODEL_BASE := Vector3(0.28, -0.25, -0.55)
 
@@ -53,19 +55,22 @@ var vm_rot_smooth: Vector3 = Vector3.ZERO
 var selected_map: String = "oasis"
 var grenades = null
 var grenade_meshes: Dictionary = {}
+var ground_cache: Dictionary = {}
 
 
 func _ready() -> void:
 	_setup_world()
 	_setup_environment()
 	_setup_mesh()
+	_setup_map_base()
 	_setup_camera()
 	_resolve_server_url()
 	grenades = GrenadeSystem.new()
 	movement = MovementModel.new()
 	var spawn_u := _spawn_u_from_config()
 	if spawn_u == Vector3.ZERO:
-		spawn_u = Vector3(0.0, ground_u_at(Vector3(0, 0, 0)) + 0.2, 0.0)
+		var center_u := _map_center_u()
+		spawn_u = Vector3(center_u.x, ground_u_at(center_u) + 0.2, center_u.z)
 	else:
 		spawn_u.y = ground_u_at(spawn_u) + 0.2
 	movement.reset(spawn_u)
@@ -110,7 +115,7 @@ func _ready() -> void:
 func _setup_world() -> void:
 	world = VoxelWorldStore.new()
 	world.bounds_min = Vector3i(-128, -8, -128)
-	world.bounds_max = Vector3i(128, 64, 128)
+	world.bounds_max = Vector3i(128, 512, 128)
 	selected_map = _read_selected_map()
 	var map_file: String = "oasis.vmap"
 	var wanted: String = "res://assets/maps/" + selected_map + ".vmap"
@@ -133,37 +138,49 @@ func _setup_world() -> void:
 func _setup_mesh() -> void:
 	# Цвета приходят из мешера (бетон/дерево/...), шум-текстура добавляет
 	# микродетали, чтобы карта не выглядела плоским «коричневым ничем».
-	var mat = StandardMaterial3D.new()
-	mat.albedo_color = Color(1.15, 1.15, 1.15)
-	mat.vertex_color_use_as_albedo = true
-	mat.roughness = 0.92
-	mat.metallic = 0.0
-	var noise := FastNoiseLite.new()
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	noise.frequency = 0.045
-	noise.fractal_type = FastNoiseLite.FRACTAL_FBM
-	noise.fractal_octaves = 3
-	var detail := NoiseTexture2D.new()
-	detail.noise = noise
-	detail.width = 256
-	detail.height = 256
-	detail.seamless = true
-	detail.generate_mipmaps = true
-	var ramp := Gradient.new()
-	ramp.set_color(0, Color(0.74, 0.74, 0.74))
-	ramp.set_color(1, Color(1.0, 1.0, 1.0))
-	detail.color_ramp = ramp
-	mat.albedo_texture = detail
-	mat.uv1_triplanar = true
-	mat.uv1_scale = Vector3(0.35, 0.35, 0.35)
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var mat: Material
+	if world.has_palette:
+		var shader_mat := ShaderMaterial.new()
+		shader_mat.shader = AtlasShader
+		shader_mat.set_shader_parameter("atlas", PaletteAtlas.get_atlas(world.palette))
+		mat = shader_mat
+	else:
+		var std_mat := StandardMaterial3D.new()
+		std_mat.albedo_color = Color(1.15, 1.15, 1.15)
+		std_mat.vertex_color_use_as_albedo = true
+		std_mat.roughness = 0.92
+		std_mat.metallic = 0.0
+		var noise := FastNoiseLite.new()
+		noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		noise.frequency = 0.045
+		noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+		noise.fractal_octaves = 3
+		var detail := NoiseTexture2D.new()
+		detail.noise = noise
+		detail.width = 256
+		detail.height = 256
+		detail.seamless = true
+		detail.generate_mipmaps = true
+		var ramp := Gradient.new()
+		ramp.set_color(0, Color(0.74, 0.74, 0.74))
+		ramp.set_color(1, Color(1.0, 1.0, 1.0))
+		detail.color_ramp = ramp
+		std_mat.albedo_texture = detail
+		std_mat.uv1_triplanar = true
+		std_mat.uv1_scale = Vector3(0.35, 0.35, 0.35)
+		std_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		mat = std_mat
 	map_meshes.clear()
 	for cc in world.all_chunk_coords():
-		var mesh = MapMeshCache.get_or_build(world, cc, selected_map)
+		var pkey: String = PaletteAtlas.palette_key(world.palette) if world.has_palette else ""
+		var mesh = MapMeshCache.get_or_build(world, cc, selected_map, VoxelMeshGen.SURFACE_NETS, pkey)
 		if mesh == null:
 			continue
 		var mi := MeshInstance3D.new()
 		mi.name = "MapChunk_%d_%d_%d" % [cc.x, cc.y, cc.z]
+		mi.transform = Transform3D.IDENTITY
+		if mi.transform != Transform3D.IDENTITY:
+			push_error("Map chunk transform is not identity: tile_size_m would be wrong")
 		mi.mesh = mesh
 		mi.material_override = mat
 		add_child(mi)
@@ -257,16 +274,95 @@ func _spawn_u_from_config() -> Vector3:
 	return Vector3(float(raw[0]), float(raw[1]), float(raw[2])) / 19.05
 
 
+func _map_bounds() -> AABB:
+	var aabb := AABB()
+	var have := false
+	for mi in map_meshes:
+		if mi == null or mi.mesh == null or mi.mesh.get_surface_count() == 0:
+			continue
+		var a: AABB = mi.mesh.get_aabb()
+		if not have:
+			aabb = a
+			have = true
+		else:
+			aabb = aabb.merge(a)
+	return aabb
+
+
+func _map_center_u() -> Vector3:
+	var aabb := _map_bounds()
+	var center_m := Vector3.ZERO
+	if aabb.size.length() > 0.0:
+		center_m = aabb.position + aabb.size * 0.5
+	return Vector3(center_m.x / 0.01905, 0.0, center_m.z / 0.01905)
+
+
+func _setup_map_base() -> void:
+	## Пол и рамка для каждой карты: собранные из пропов арены не имеют своего
+	## пола, без него игрок «видит пустоту» даже при корректно загруженном VMAP.
+	var aabb := _map_bounds()
+	var size_x: float = maxf(aabb.size.x, 12.0) + 8.0
+	var size_z: float = maxf(aabb.size.z, 12.0) + 8.0
+	var center := aabb.position + aabb.size * 0.5 if aabb.size.length() > 0.0 else Vector3.ZERO
+	var container := Node3D.new()
+	container.name = "MapBase"
+	add_child(container)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.16, 0.18, 0.21)
+	mat.roughness = 0.95
+	var floor_mesh := BoxMesh.new()
+	floor_mesh.size = Vector3(size_x, 0.2, size_z)
+	var floor := MeshInstance3D.new()
+	floor.name = "MapFloor"
+	floor.mesh = floor_mesh
+	floor.position = Vector3(center.x, -0.1, center.z)
+	floor.material_override = mat
+	container.add_child(floor)
+	var neon := StandardMaterial3D.new()
+	neon.albedo_color = Color(0.20, 0.55, 0.75)
+	neon.emission = Color(0.10, 0.35, 0.50)
+	neon.emission_energy = 0.8
+	for sign in [-1.0, 1.0]:
+		var strip_x := BoxMesh.new()
+		strip_x.size = Vector3(size_x, 0.04, 0.12)
+		var mx := MeshInstance3D.new()
+		mx.name = "BorderX"
+		mx.mesh = strip_x
+		mx.position = Vector3(center.x, 0.02, center.z + sign * size_z * 0.5)
+		mx.material_override = neon
+		container.add_child(mx)
+		var strip_z := BoxMesh.new()
+		strip_z.size = Vector3(0.12, 0.04, size_z)
+		var mz := MeshInstance3D.new()
+		mz.name = "BorderZ"
+		mz.mesh = strip_z
+		mz.position = Vector3(center.x + sign * size_x * 0.5, 0.02, center.z)
+		mz.material_override = neon
+		container.add_child(mz)
+
+
 func _read_selected_map() -> String:
 	var cfg := ConfigFile.new()
 	if cfg.load("user://selected_map.cfg") != OK:
 		return "oasis"
 	var id := String(cfg.get_value("map", "id", "oasis"))
+	if FileAccess.file_exists("res://assets/maps/" + id + ".vmap"):
+		return id
 	match id:
 		"Oasis", "oasis": return "oasis"
 		"Training Arena", "training_arena": return "training_arena"
 		"Voxel Buildings", "buildings_12": return "buildings_12"
 		"Medieval Voxels", "medieval_prop_0": return "medieval_prop_0"
+		"Dungeon Lab", "zaddyfi_dungeon": return "zaddyfi_dungeon"
+		"City Block", "zaddyfi_city": return "zaddyfi_city"
+		"Town Corner", "zaddyfi_town": return "zaddyfi_town"
+		"Nature Oasis", "zaddyfi_nature": return "zaddyfi_nature"
+		"Space Outpost", "zaddyfi_space": return "zaddyfi_space"
+		"Cozy Farm", "zaddyfi_farm": return "zaddyfi_farm"
+		"Survival Camp", "zaddyfi_survival": return "zaddyfi_survival"
+		"Dungeon Store", "padadu_dungeon": return "padadu_dungeon"
+		"Dungeon Hall", "austin_dungeon": return "austin_dungeon"
+		"Castle Yard", "ters_castle": return "ters_castle"
 	return "oasis"
 
 
@@ -327,6 +423,7 @@ func _setup_viewmodel() -> void:
 
 
 func _process(delta: float) -> void:
+	ground_cache.clear()
 	# анимации + звук
 	if anim != null:
 		anim.update_motion(movement.speed_u() if movement != null else 0.0)
@@ -504,11 +601,16 @@ func ground_u_at(p_u: Vector3) -> float:
 		return 0.0
 	var p_mm: Vector3 = p_u * 19.05
 	var v: Vector3i = world.world_mm_to_voxel(p_mm)
+	var key := Vector3i(v.x, int(floor(p_u.y / 18.0)), v.z)
+	if ground_cache.has(key):
+		return float(ground_cache[key])
 	for yy in range(v.y + 2, int(world.bounds_min.y) - 1, -1):
 		if world.get_sdf_voxel(Vector3i(v.x, yy, v.z)) <= 0:
 			var surface_u: float = float(yy + 1) * float(world.voxel_size_mm) / 19.05
 			if surface_u <= p_u.y + 18.0:
+				ground_cache[key] = surface_u
 				return surface_u
+	ground_cache[key] = 0.0
 	return 0.0
 
 
